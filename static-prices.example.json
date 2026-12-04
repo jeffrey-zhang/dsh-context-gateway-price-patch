@@ -1,0 +1,10 @@
+{
+  "models": {
+    "my-model": {
+      "miss": 0.5,
+      "out": 1.5,
+      "hit": 0.05,
+      "write": 0
+    }
+  }
+}
