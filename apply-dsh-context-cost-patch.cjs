@@ -50,7 +50,12 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const HOME = os.homedir();
-const PROFILE = path.join(HOME, '.dsh', 'profiles', 'desktop');
+const PROFILE_NAME = (function () {
+  const prefix = '--profile=';
+  for (const arg of process.argv.slice(2)) if (arg.indexOf(prefix) === 0) return arg.slice(prefix.length);
+  return 'desktop';
+})();
+const PROFILE = path.join(HOME, '.dsh', 'profiles', PROFILE_NAME);
 const PLUGIN = path.join(PROFILE, 'node_modules', 'dsh-context');
 const BUNDLE = path.join(PLUGIN, 'lib', 'index.js');
 const BACKUP = BUNDLE + '.dshcost-bak';
@@ -429,6 +434,7 @@ function printHelp() {
     '  --config=<file>                              generic source config JSON',
     '  --input=<file>                               static prices JSON',
     '  --map=<file>                                 gateway-model -> dsh-model renames',
+    '  --profile=<name>                             dsh profile name (default: desktop)',
     '  --out=<file>                                 output price-overrides.json path',
     '  --no-patch                                   only regenerate prices, do not patch the plugin',
     '  --help',

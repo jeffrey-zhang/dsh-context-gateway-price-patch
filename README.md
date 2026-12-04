@@ -51,7 +51,7 @@ node apply-dsh-context-cost-patch.cjs --source=static \
 
 Then **restart DSH** so the patched host bundle is loaded.
 
-Useful flags: `--out=<file>`, `--map=<file>` (rename gateway model ids to DSH model ids), `--no-patch` (only regenerate prices), `--help`.
+Useful flags: `--profile=<name>` (DSH profile, default `desktop`), `--out=<file>`, `--map=<file>` (rename gateway model ids to DSH model ids), `--no-patch` (only regenerate prices), `--help`.
 
 ## What it changes
 
