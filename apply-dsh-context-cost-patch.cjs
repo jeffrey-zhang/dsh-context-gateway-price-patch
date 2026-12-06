@@ -384,7 +384,7 @@ function patchBundle() {
 
   const helper = 'L=async()=>{/*' + MARKER + '*/try{' +
     'if(a===null||l.book===null)return;' +
-    "let ov=await o.read(Ya('price-overrides.json'));" +
+    "let ov=await o.read(a.slice(0,Math.max(a.lastIndexOf('/'),a.lastIndexOf('\\\\'))+1)+'price-overrides.json');" +
     'let doc=I(JSON.parse(ov));' +
     'if(doc===null||doc.format!==1)return;' +
     'let provs=I(doc.providers);' +
